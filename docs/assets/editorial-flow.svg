@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 264" width="1024" height="264" role="img" aria-labelledby="title desc">
+  <title id="title">从模型更新公告到公众号草稿</title>
+  <desc id="desc">开发者关心接口迁移，团队负责人关心调用成本，产品经理关心适用场景。选择成本角度，核对证据并完成图文后存入微信草稿箱。</desc>
+  <style>
+    text {font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#1c2d48}
+    .label {font-size:15px;font-weight:600;fill:#50627d;letter-spacing:1px}
+    .no {font-family:Arial,sans-serif;font-weight:700;fill:#2455c2}
+    .name {font-size:18px;font-weight:600}
+    .meta {font-size:15px;fill:#51637c}
+    .question {font-size:17px;font-weight:500}
+    .accent {fill:#2455c2}
+    .light {fill:#fff}
+  </style>
+  <rect x="1" y="1" width="1022" height="262" rx="18" fill="#f5f8fc" stroke="#dee5ef"/>
+  <g class="label">
+    <text x="33" y="37" class="label"><tspan class="no">01</tspan>　收集材料</text>
+    <text x="320" y="37" class="label"><tspan class="no">02</tspan>　按读者选择角度</text>
+    <text x="747" y="37" class="label"><tspan class="no">03</tspan>　编辑与交付</text>
+  </g>
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M252 146H286V95Q286 82 299 82H320 M286 146V197Q286 210 299 210H320" stroke="#b8c8df"/>
+    <path d="M252 146H320 M678 146H734 M727 139L734 146 727 153" stroke="#2455c2"/>
+    <circle cx="286" cy="146" r="4" fill="white" stroke="#2455c2"/>
+  </g>
+  <rect x="33" y="57" width="219" height="178" rx="12" fill="#fff" stroke="#d7e0ed"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M65 81H101L113 93V126H65Z" fill="#eaf1fe" stroke="#3665c9" stroke-width="2"/>
+    <path d="M100 81V94H113M76 103H102M76 112H95" fill="none" stroke="#3665c9" stroke-width="2.5"/>
+  </g>
+  <text x="61" y="164" class="name">模型更新公告</text>
+  <text x="61" y="193" class="meta">版本说明 · 价格表</text>
+  <text x="61" y="215" class="meta">原文摘录 · 读者提问</text>
+  <g fill="#fff" stroke="#d7e0ed">
+    <rect x="320" y="57" width="358" height="50" rx="10"/>
+    <rect x="320" y="185" width="358" height="50" rx="10"/>
+  </g>
+  <rect x="320" y="121" width="358" height="50" rx="10" fill="#2455c2"/>
+  <g class="question">
+    <text x="340" y="88" class="meta">开发者</text>
+    <text x="434" y="88">旧接口怎么迁移？</text>
+    <text x="340" y="152" class="meta light">团队负责人</text>
+    <text x="434" y="152" class="light">调用成本会变吗？</text>
+    <text x="340" y="216" class="meta">产品经理</text>
+    <text x="434" y="216">哪些场景值得接入？</text>
+  </g>
+  <circle cx="648" cy="146" r="10" fill="#fff"/>
+  <path d="M643.5 146L647 149.5 653 142.5" stroke="#2455c2" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="747" y="57" width="244" height="178" rx="12" fill="#fff" stroke="#d7e0ed"/>
+  <rect x="767" y="75" width="204" height="54" rx="6" fill="#203653"/>
+  <path d="M786 113H949" stroke="#99b3d8" stroke-opacity=".48"/>
+  <path d="M790 87V116 M821 87V116 M852 87V116 M883 87V116 M914 87V116 M945 87V116" stroke="#99b3d8" stroke-opacity=".25"/>
+  <path d="M790 107L821 101 852 106 883 94 914 98 945 87" fill="none" stroke="#91baff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="945" cy="87" r="3.5" fill="#fff"/>
+  <text x="767" y="158" class="name">新旧模型的成本对比</text>
+  <path d="M767 178H963M767 188H904" stroke="#dfe6ef" stroke-width="4" stroke-linecap="round"/>
+  <text x="767" y="217" class="meta accent">存入微信草稿箱</text>
+</svg>

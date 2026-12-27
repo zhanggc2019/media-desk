@@ -1,0 +1,39 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: sqlite:///./media_desk.db
+      CORS_ORIGINS: http://localhost:5173
+      AUTH_REQUIRED: "${AUTH_REQUIRED:-false}"
+      DEFAULT_ADMIN_EMAIL: "${DEFAULT_ADMIN_EMAIL:-admin@media.local}"
+      DEFAULT_ADMIN_PASSWORD: "${DEFAULT_ADMIN_PASSWORD:-admin123}"
+      SECRET_KEY: "${SECRET_KEY:-}"
+      FERNET_KEY: "${FERNET_KEY:-}"
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health',timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+  scheduler:
+    build: ./backend
+    command: python -m app.scheduler
+    environment:
+      DATABASE_URL: sqlite:///./media_desk.db
+      SECRET_KEY: "${SECRET_KEY:-}"
+      FERNET_KEY: "${FERNET_KEY:-}"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      api:
+        condition: service_healthy
+  web:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      api:
+        condition: service_healthy

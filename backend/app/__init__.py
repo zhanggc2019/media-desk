@@ -1,0 +1,1 @@
+"""Media Desk backend application."""

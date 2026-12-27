@@ -1,0 +1,60 @@
+services:
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://media:media@postgres:5432/media_desk
+      CORS_ORIGINS: http://localhost:5173
+      AUTH_REQUIRED: "${AUTH_REQUIRED:-false}"
+      DEFAULT_ADMIN_EMAIL: "${DEFAULT_ADMIN_EMAIL:-admin@media.local}"
+      DEFAULT_ADMIN_PASSWORD: "${DEFAULT_ADMIN_PASSWORD:-admin123}"
+      SECRET_KEY: "${SECRET_KEY:-}"
+      FERNET_KEY: "${FERNET_KEY:-}"
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health',timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+    depends_on:
+      postgres:
+        condition: service_healthy
+  scheduler:
+    build: ./backend
+    command: python -m app.scheduler
+    environment:
+      DATABASE_URL: postgresql+psycopg://media:media@postgres:5432/media_desk
+      SECRET_KEY: "${SECRET_KEY:-}"
+      FERNET_KEY: "${FERNET_KEY:-}"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      api:
+        condition: service_healthy
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: media_desk
+      POSTGRES_USER: media
+      POSTGRES_PASSWORD: media
+    ports:
+      - "5432:5432"
+    volumes:
+      - media_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U media -d media_desk"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  web:
+    build: ./frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  media_pgdata:
